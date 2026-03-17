@@ -115,6 +115,13 @@
 | [reports/round3-competitor-benchmark.md](reports/round3-competitor-benchmark.md) | NYC 5 家台灣餐廳競品基準分析 |
 | [reports/round3-conversion-optimization.md](reports/round3-conversion-optimization.md) | 轉換漏斗 + 4 條顧客旅程 + 快速行動清單 |
 
+### 第四輪（行動方案）
+| 檔案 | 說明 |
+|------|------|
+| [reports/round4-code-fixes.md](reports/round4-code-fixes.md) | 7 個 P0 bug 的 copy-paste 程式碼修復 |
+| [reports/round4-implementation-roadmap.md](reports/round4-implementation-roadmap.md) | 4 週實作路線圖（94h 工時、$620-850/年、ROI 43x） |
+| [reports/round4-marketing-strategy.md](reports/round4-marketing-strategy.md) | Middletown 在地行銷策略（3 種預算方案 + 行銷日曆） |
+
 ---
 
 ## 競爭優勢總結
