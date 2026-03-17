@@ -51,35 +51,95 @@
 
 ---
 
+## 第二輪分析摘要（2026-03-18 01:30）
+
+### 🔍 SEO / 效能
+
+- **robots.txt 和 sitemap.xml 都不存在（404）** — Google 索引極度受限
+- **所有頁面共用相同 title / description** — 搜尋引擎無法區分頁面
+- **完全沒有 OG / Twitter Card / canonical URL**
+- **Google Maps 嵌入載入 10+ 腳本（300-500KB）** — 只為顯示靜態地圖
+- 已出現在 Yelp（5/5 星）、Uber Eats（4.2）、Postmates（4.1）
+
+### 🐛 Bug 驗證
+
+- **Maps bug 確認**：Place ID 為空（`0x0:0x0`），需改用正確地址 embed
+- **www → non-www 用 307 非 301** — 影響 SEO 權重合併
+- **/contact 頁面存在但缺少 Header/Footer**（第一輪誤判為不存在）
+- **菜單 client-side rendering** — 非預設分類無法被搜尋引擎索引
+- **缺少 Yelp 連結**（對美國本地餐廳很重要）
+
+### 🛒 order.taiwanwayny.com 點餐系統
+
+- **自建 Next.js 系統**（非第三方平台），有團購功能框架
+- **線上付款機制不可見** — 阻斷性問題，有購物車但看不到結帳流程
+- **品項只有主站的 60%**（~15 vs ~25+），菜單不同步
+- **比 Uber Eats 便宜 28-30%** — 潛力大但付款沒搞定
+- **團購頁面完全空白** — 框架在但無內容
+- **缺少飲品客製化**（冰量/甜度）
+- **主站與訂餐系統完全斷開**（無互相連結）
+
+### 💰 小餐廳功能 ROI 分析
+
+| 行動 | 年成本 | 預估年增營收 | ROI |
+|------|--------|-------------|-----|
+| Google Business Profile 優化 | $0 | $5k-15k | ∞ |
+| Square Loyalty 數位集點 | $540 | $10k-20k | 25x |
+| Catering 企業團餐頁面 | $0-300 | $7.2k-14.4k | 35x |
+| **合計** | **$2,720/年** | **$38,200/年** | **13x** |
+
+---
+
 ## 報告目錄
 
+### 第一輪（廣度掃描）
 | 檔案 | 說明 |
 |------|------|
 | [reports/site-audit.md](reports/site-audit.md) | 網站結構審計 |
-| [reports/security-audit.md](reports/security-audit.md) | 安全性稽核（0 Critical / 1 High） |
+| [reports/security-audit.md](reports/security-audit.md) | 安全性稽核（B+，0 Critical / 1 High） |
 | [reports/ui-ux-analysis.md](reports/ui-ux-analysis.md) | UI/UX 設計分析 + 改善建議 |
 | [reports/group-buying-research.md](reports/group-buying-research.md) | 團購網功能研究 + 北美可行方案 |
 
-## 優先修復清單
+### 第二輪（深度調查）
+| 檔案 | 說明 |
+|------|------|
+| [reports/round2-seo-performance.md](reports/round2-seo-performance.md) | SEO + 效能 + Local SEO 審計 |
+| [reports/round2-bug-report.md](reports/round2-bug-report.md) | 已知 Bug 驗證 + 修復建議 |
+| [reports/round2-ordering-flow.md](reports/round2-ordering-flow.md) | order 子網域點餐流程深測 |
+| [reports/round2-small-store-features.md](reports/round2-small-store-features.md) | 小餐廳必備功能 + ROI 分析 |
 
-### 🔴 立即（今天）
-1. 修復 Google Maps 連結（`maps/undefined`）
-2. 修復 CORS 設定（`*` → 白名單）
-3. 新增 OG / Twitter Card 標籤
+---
 
-### 🟡 短期（本週）
-4. 菜單頁加入價格
-5. 加強 order 子網域安全標頭
-6. HSTS 加入 `includeSubDomains; preload`
-7. 字型大小調整（H1 縮小、body 放大）
+## 優先修復清單（綜合兩輪分析）
 
-### 🟢 中期（本月）
-8. 啟用 Square Online 預購功能
-9. 新增線上點餐流程
-10. SEO 優化（www 重定向、sitemap、structured data 完善）
-11. 新增中文 web font（Noto Serif TC / Noto Sans TC）
+### 🔴 P0 — 立即（今天，1-2 小時）
+1. 修復 Google Maps 連結（Place ID `0x0:0x0` → 正確地址 embed）
+2. 建立 `robots.txt` + `sitemap.xml`
+3. 每頁獨立 `<title>` + `<meta description>`
+4. 新增 `<link rel="canonical">`
+5. 修復 CORS（`*` → 白名單）
+6. www 重定向改 301 Permanent（Vercel `permanent: true`）
 
-### 🔵 策略（季度）
-12. 自建團購模組（Next.js + Supabase + Square API）
-13. 社群整合（Line / WeChat 團購工作流）
-14. 多語言完整支援
+### 🟡 P1 — 短期（本週）
+7. 新增 OG / Twitter Card 標籤（含食物照片）
+8. 菜單頁加入價格
+9. 主站加入「線上點餐」CTA 連結到 order 子網域
+10. order 子網域完善付款流程（Square 整合）
+11. 加強 order 子網域安全標頭
+12. Footer 加入 Yelp 連結
+13. /contact 頁面加入 Header/Footer
+
+### 🟢 P2 — 中期（本月）
+14. Google Maps 嵌入改為靜態圖片 + 連結（省 300-500KB）
+15. 菜單 SSR/SSG（讓搜尋引擎索引所有分類）
+16. 訂餐系統菜單與主站同步
+17. 飲品客製化（冰量/甜度）
+18. Square Loyalty 數位集點啟用
+19. Google Business Profile 優化
+20. 新增 Catering / 企業團餐頁面
+
+### 🔵 P3 — 策略（季度）
+21. 團購功能上線（填充內容 + Square 付款）
+22. Email 行銷系統（每週特餐公告）
+23. 多語言完整支援（英文優先）
+24. 自建團購模組（Next.js + Supabase + Square API）
