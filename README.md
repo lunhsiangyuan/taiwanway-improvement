@@ -108,38 +108,67 @@
 | [reports/round2-ordering-flow.md](reports/round2-ordering-flow.md) | order 子網域點餐流程深測 |
 | [reports/round2-small-store-features.md](reports/round2-small-store-features.md) | 小餐廳必備功能 + ROI 分析 |
 
+### 第三輪（策略定位）
+| 檔案 | 說明 |
+|------|------|
+| [reports/round3-accessibility.md](reports/round3-accessibility.md) | WCAG 2.1 AA 無障礙審計（28 項，4 個 P0） |
+| [reports/round3-competitor-benchmark.md](reports/round3-competitor-benchmark.md) | NYC 5 家台灣餐廳競品基準分析 |
+| [reports/round3-conversion-optimization.md](reports/round3-conversion-optimization.md) | 轉換漏斗 + 4 條顧客旅程 + 快速行動清單 |
+
 ---
 
-## 優先修復清單（綜合兩輪分析）
+## 競爭優勢總結
 
-### 🔴 P0 — 立即（今天，1-2 小時）
+| 優勢 | 說明 |
+|------|------|
+| 🏆 **地理壟斷** | 50+ 英里內唯一台灣餐廳（最近競品在 65 英里外的 NYC） |
+| 🏆 **自建訂餐系統** | 5 家競品中唯一擁有，不依賴第三方平台 |
+| 🏆 **中英雙語** | 競品全部只有英文 |
+| 🏆 **設計品質** | 品牌視覺在同類中最佳 |
+| ⚠️ **Yelp 評論** | 僅 8 則（競品 780-860 則）— 最大劣勢 |
+| ⚠️ **零數據追蹤** | 無 GA4 / Clarity — 所有改善都是盲猜 |
+
+---
+
+## 優先修復清單（綜合三輪分析）
+
+### 🔴 P0 — 立即（今天，2-3 小時）
 1. 修復 Google Maps 連結（Place ID `0x0:0x0` → 正確地址 embed）
 2. 建立 `robots.txt` + `sitemap.xml`
 3. 每頁獨立 `<title>` + `<meta description>`
 4. 新增 `<link rel="canonical">`
 5. 修復 CORS（`*` → 白名單）
 6. www 重定向改 301 Permanent（Vercel `permanent: true`）
+7. **安裝 GA4 + Search Console + Microsoft Clarity**（零成本，2 小時）
+8. **修正 Yelp 分類**（目前錯標為 "Bakeries"，30 分鐘）
 
 ### 🟡 P1 — 短期（本週）
-7. 新增 OG / Twitter Card 標籤（含食物照片）
-8. 菜單頁加入價格
-9. 主站加入「線上點餐」CTA 連結到 order 子網域
-10. order 子網域完善付款流程（Square 整合）
-11. 加強 order 子網域安全標頭
-12. Footer 加入 Yelp 連結
-13. /contact 頁面加入 Header/Footer
+9. 新增 OG / Twitter Card 標籤（含食物照片）
+10. **菜單頁加入價格**（所有競品都有）
+11. **首頁加「立即點餐」浮動按鈕**（預估 +25-35% 轉換）
+12. 主站加入「線上點餐」CTA 連結到 order 子網域
+13. order 子網域完善付款流程（Square 整合）
+14. 加強 order 子網域安全標頭
+15. Footer 加入 Yelp 連結
+16. /contact 頁面加入 Header/Footer
+17. **修復色彩對比度**（金色 2.90:1 → 需 4.5:1）
+18. **加入 Skip Navigation 連結**
 
 ### 🟢 P2 — 中期（本月）
-14. Google Maps 嵌入改為靜態圖片 + 連結（省 300-500KB）
-15. 菜單 SSR/SSG（讓搜尋引擎索引所有分類）
-16. 訂餐系統菜單與主站同步
-17. 飲品客製化（冰量/甜度）
-18. Square Loyalty 數位集點啟用
-19. Google Business Profile 優化
-20. 新增 Catering / 企業團餐頁面
+19. Google Maps 嵌入改為靜態圖片 + 連結（省 300-500KB）
+20. 菜單 SSR/SSG（讓搜尋引擎索引所有分類）
+21. 訂餐系統菜單與主站同步
+22. 飲品客製化（冰量/甜度）
+23. Square Loyalty 數位集點啟用
+24. Google Business Profile 優化
+25. 新增 Catering / 企業團餐頁面
+26. **鼓勵顧客留 Yelp/Google 評論**（桌上 QR Code 等）
+27. **菜單分類加入 ARIA tab 語意**
 
 ### 🔵 P3 — 策略（季度）
-21. 團購功能上線（填充內容 + Square 付款）
-22. Email 行銷系統（每週特餐公告）
-23. 多語言完整支援（英文優先）
-24. 自建團購模組（Next.js + Supabase + Square API）
+28. 團購功能上線（填充內容 + Square 付款）
+29. Email 行銷系統（每週特餐公告）
+30. 多語言完整支援（英文內容優先擴充）
+31. 自建團購模組（Next.js + Supabase + Square API）
+32. **上架 DoorDash / Grubhub 擴大曝光**
+33. **開發冷凍食品線**（參考 Taiwan Bear House 模式）
