@@ -122,6 +122,12 @@
 | [reports/round4-implementation-roadmap.md](reports/round4-implementation-roadmap.md) | 4 週實作路線圖（94h 工時、$620-850/年、ROI 43x） |
 | [reports/round4-marketing-strategy.md](reports/round4-marketing-strategy.md) | Middletown 在地行銷策略（3 種預算方案 + 行銷日曆） |
 
+### 第五輪（綜合收束）
+| 檔案 | 說明 |
+|------|------|
+| [EXECUTIVE-SUMMARY.md](EXECUTIVE-SUMMARY.md) | **綜合執行摘要**（C+ 62/100、67 項發現、ROI 43.9x） |
+| [reports/round5-platform-optimization.md](reports/round5-platform-optimization.md) | 外送/評論/社群平台現況 + 優化策略 |
+
 ---
 
 ## 競爭優勢總結
